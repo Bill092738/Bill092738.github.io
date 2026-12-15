@@ -41,8 +41,8 @@ const github = "https://github.com/Bill092738";
 const code: Text = { en: "Code", zh: "代码" };
 
 export const profile = {
-  name: "Haoran (Bill) Zhao",
-  shortName: "Haoran Zhao",
+  name: { en: "Haoran (Bill) Zhao", zh: "赵浩然" },
+  shortName: { en: "Haoran Zhao", zh: "赵浩然" },
   email: "zhao.4887@osu.edu",
   github,
   // Put the file in public/ and its path here (such as "/cv.pdf"): a CV
@@ -237,7 +237,7 @@ export const background: { heading: Text; positions: Position[] }[] = [
 export const ui = {
   description: {
     en: "Haoran (Bill) Zhao, The Ohio State University. Research on interpretable, reliable and efficient AI, and software projects.",
-    zh: "Haoran (Bill) Zhao，俄亥俄州立大学。可解释、可靠、高效的人工智能方面的研究，以及软件项目。",
+    zh: "赵浩然（Haoran Zhao），俄亥俄州立大学。可解释、可靠、高效的人工智能方面的研究，以及软件项目。",
   },
   skip: { en: "Skip to main content", zh: "跳到正文" },
   research: { en: "Research", zh: "研究" },

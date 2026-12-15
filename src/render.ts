@@ -7,7 +7,7 @@ const escape = (text: string): string =>
 
 export function renderPage(shell: string, language: Language): string {
   const t = (text: Text) => escape(text[language]);
-  const name = escape(profile.name);
+  const name = t(profile.name);
   const home = language === "en" ? "/" : "/zh/";
   const mail = `mailto:${profile.email}`;
   const links = (items: Link[]) =>
@@ -22,7 +22,7 @@ export function renderPage(shell: string, language: Language): string {
   const page = `
     <cds-skip-to-content href="#main">${t(ui.skip)}</cds-skip-to-content>
     <cds-header aria-label="${name}">
-      <cds-header-name href="${home}" prefix="">${escape(profile.shortName)}</cds-header-name>
+      <cds-header-name href="${home}" prefix="">${t(profile.shortName)}</cds-header-name>
       <cds-header-nav menu-bar-label="${name}">
         <cds-header-nav-item href="#research">${t(ui.research)}</cds-header-nav-item>
         <cds-header-nav-item href="#projects">${t(ui.projects)}</cds-header-nav-item>
