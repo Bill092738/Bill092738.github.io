@@ -215,6 +215,23 @@ export const background: { heading: Text; positions: Position[] }[] = [
       },
     ],
   },
+  {
+    heading: { en: "Awards", zh: "奖项" },
+    positions: [
+      {
+        place: {
+          en: "National Olympiad in Informatics in Provinces (NOIP)",
+          zh: "全国青少年信息学奥林匹克联赛（NOIP）",
+        },
+        title: { en: "Second prize", zh: "二等奖" },
+        details: {
+          en: "Algorithmic programming contest organized by the China Computer Federation",
+          zh: "中国计算机学会主办的算法编程竞赛",
+        },
+        time: { en: "2021", zh: "2021 年" },
+      },
+    ],
+  },
 ];
 
 export const ui = {

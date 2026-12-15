@@ -267,7 +267,12 @@ main {
   margin-block-end: $spacing-06;
 
   @include breakpoint(lg) {
-    &:not(:last-child) {
+    // Education on the left, the shorter lists stacked on the right.
+    grid-column: 9 / span 8;
+
+    &:first-of-type {
+      grid-column: 1 / span 8;
+      grid-row: 2 / span 2;
       margin-inline-end: $spacing-07;
     }
   }
