@@ -30,6 +30,13 @@ export interface Project {
   links: Link[];
 }
 
+export interface Position {
+  place: Text;
+  title: Text;
+  time?: Text;
+  details?: Text;
+}
+
 const github = "https://github.com/Bill092738";
 const code: Text = { en: "Code", zh: "代码" };
 
@@ -43,22 +50,29 @@ export const profile = {
   cv: undefined as string | undefined,
   place: { en: "The Ohio State University · Columbus, Ohio", zh: "俄亥俄州立大学 · 美国俄亥俄州哥伦布" },
   lead: {
-    en: "I work on interpretability and efficient inference. My current question is whether an explanation of a language model still holds once the model has been compressed for deployment.",
-    zh: "我做可解释性和高效推理方面的研究。目前关心的问题是：语言模型为了部署而被压缩之后，原来对它的解释还成立吗？",
+    en: "I'm an undergraduate interested in how AI models work, and in making them efficient and reliable enough to depend on. I do research on these questions and build software along the way.",
+    zh: "我是一名本科生，关心人工智能模型是怎样工作的，以及怎样让它们足够高效、可靠，能真正用起来。我围绕这些问题做研究，也动手做软件。",
   },
   facts: [
     {
+      term: { en: "Studying", zh: "在读" },
+      text: {
+        en: "BS in Computer and Information Science, AI specialization, expected spring 2028",
+        zh: "计算机与信息科学理学学士，人工智能方向，预计 2028 年春季毕业",
+      },
+    },
+    {
       term: { en: "Looking for", zh: "正在寻找" },
       text: {
-        en: "PhD and master's programs, and research positions, in AI",
-        zh: "人工智能方向的博士、硕士项目和研究职位",
+        en: "An AI internship for summer 2027, and PhD or master's programs in AI starting in fall 2028",
+        zh: "2027 年暑期的人工智能相关实习，以及 2028 年秋季入学的人工智能方向博士或硕士项目",
       },
     },
     {
       term: { en: "Interests", zh: "研究兴趣" },
       text: {
-        en: "Mechanistic interpretability, mixture-of-experts models, quantization, black-box optimization",
-        zh: "机制可解释性、混合专家模型、量化、黑盒优化",
+        en: "Interpretability, reliable and efficient AI, language models, machine learning for video, AI-powered software",
+        zh: "可解释性、可靠与高效的人工智能、语言模型、面向视频的机器学习、人工智能应用",
       },
     },
   ] satisfies { term: Text; text: Text }[],
@@ -172,14 +186,46 @@ export const projects: Project[] = [
   },
 ];
 
+export const background: { heading: Text; positions: Position[] }[] = [
+  {
+    heading: { en: "Education", zh: "教育" },
+    positions: [
+      {
+        place: { en: "The Ohio State University", zh: "俄亥俄州立大学" },
+        title: {
+          en: "BS in Computer and Information Science, College of Arts and Sciences",
+          zh: "计算机与信息科学理学学士，文理学院",
+        },
+        time: { en: "Expected spring 2028", zh: "预计 2028 年春季毕业" },
+        details: { en: "Artificial intelligence specialization, minor in economics", zh: "人工智能方向，辅修经济学" },
+      },
+      {
+        place: { en: "University of Nottingham Ningbo China", zh: "宁波诺丁汉大学" },
+        title: { en: "Computer Science with Artificial Intelligence", zh: "计算机科学与人工智能" },
+        time: { en: "First two years, then transferred to Ohio State", zh: "就读大一、大二，之后转学至俄亥俄州立大学" },
+      },
+    ],
+  },
+  {
+    heading: { en: "Experience", zh: "经历" },
+    positions: [
+      {
+        place: { en: "Agricultural Bank of China", zh: "中国农业银行" },
+        title: { en: "Intern, personal finance and IT operations", zh: "实习生，个人金融部与运维" },
+      },
+    ],
+  },
+];
+
 export const ui = {
   description: {
-    en: "Haoran (Bill) Zhao, The Ohio State University. Research on interpretability and quantization of language models, and software projects.",
-    zh: "Haoran (Bill) Zhao，俄亥俄州立大学。语言模型可解释性与量化方面的研究，以及软件项目。",
+    en: "Haoran (Bill) Zhao, The Ohio State University. Research on interpretable, reliable and efficient AI, and software projects.",
+    zh: "Haoran (Bill) Zhao，俄亥俄州立大学。可解释、可靠、高效的人工智能方面的研究，以及软件项目。",
   },
   skip: { en: "Skip to main content", zh: "跳到正文" },
   research: { en: "Research", zh: "研究" },
   projects: { en: "Projects", zh: "项目" },
+  background: { en: "Background", zh: "背景" },
   contact: { en: "Contact", zh: "联系" },
   emailMe: { en: "Email me", zh: "给我发邮件" },
   email: { en: "Email", zh: "邮箱" },

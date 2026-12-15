@@ -1,5 +1,5 @@
 // Turns content.ts into the page's HTML. Runs at build time (vite.config.ts).
-import { profile, projects, studies, ui, type Language, type Link, type Text } from "./content.ts";
+import { background, profile, projects, studies, ui, type Language, type Link, type Text } from "./content.ts";
 import { loopFigure, quantizationFigure } from "./figures.ts";
 
 const escape = (text: string): string =>
@@ -26,6 +26,7 @@ export function renderPage(shell: string, language: Language): string {
       <cds-header-nav menu-bar-label="${name}">
         <cds-header-nav-item href="#research">${t(ui.research)}</cds-header-nav-item>
         <cds-header-nav-item href="#projects">${t(ui.projects)}</cds-header-nav-item>
+        <cds-header-nav-item href="#background">${t(ui.background)}</cds-header-nav-item>
         <cds-header-nav-item href="#contact">${t(ui.contact)}</cds-header-nav-item>
       </cds-header-nav>
       <div class="cds--header__global">
@@ -98,6 +99,33 @@ export function renderPage(shell: string, language: Language): string {
             .join("")}
           </div>
           <p class="${full}"><cds-link href="${profile.github}?tab=repositories">${t(ui.allRepositories)}</cds-link></p>
+        </div>
+      </section>
+
+      <section id="background" class="section">
+        <div class="cds--css-grid">
+          <h2 class="${full}">${t(ui.background)}</h2>
+          ${background
+            .map(
+              (group) => `
+          <div class="positions cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-8">
+            <h3>${t(group.heading)}</h3>
+            <ul>
+              ${group.positions
+                .map(
+                  (p) => `
+              <li>
+                <h4>${t(p.place)}</h4>
+                <p>${t(p.title)}</p>
+                ${p.details ? `<p>${t(p.details)}</p>` : ""}
+                ${p.time ? `<p class="time">${t(p.time)}</p>` : ""}
+              </li>`,
+                )
+                .join("")}
+            </ul>
+          </div>`,
+            )
+            .join("")}
         </div>
       </section>
     </main>
