@@ -1,0 +1,528 @@
+// Carbon's global styles (reset, type, grid, the White theme) plus the page's
+// own layout. Same structure as MinePractice's site, but with Carbon's own
+// blue and IBM Plex Sans, served from here rather than from IBM's CDN.
+
+@use "@carbon/styles/scss/config" with (
+  $css--font-face: false
+);
+@use "@carbon/styles/scss/reset";
+@use "@carbon/styles/scss/themes";
+@use "@carbon/styles/scss/theme";
+@use "@carbon/styles/scss/grid";
+@use "@carbon/styles/scss/type";
+@use "@carbon/styles/scss/spacing" as *;
+@use "@carbon/styles/scss/breakpoint" as *;
+
+:root {
+  @include theme.theme(themes.$white);
+  color-scheme: light;
+  --page-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --series-explanation: var(--cds-interactive);
+  --series-accuracy: var(--cds-text-helper);
+}
+
+:root:lang(zh-CN) {
+  --page-font: "IBM Plex Sans", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC",
+    sans-serif;
+}
+
+html {
+  scroll-padding-block-start: $spacing-09; // Carbon's fixed 48px header
+}
+
+body {
+  font-family: var(--page-font);
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+}
+
+// With scripts on, components show nothing until they're defined, instead of
+// their raw text. Without scripts the text stays.
+@media (scripting: enabled) {
+  :not(:defined) {
+    visibility: hidden;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+dt,
+dd,
+table,
+summary {
+  font-family: inherit;
+}
+
+h1 {
+  @include type.type-style("fluid-display-01", $fluid: true);
+  font-family: inherit;
+  font-weight: 300;
+  margin-block-end: $spacing-06;
+}
+
+h2 {
+  @include type.type-style("fluid-heading-05", $fluid: true);
+  font-family: inherit;
+  font-weight: 300;
+  margin-block-end: $spacing-07;
+}
+
+h3 {
+  @include type.type-style("heading-04");
+  font-family: inherit;
+  margin-block-end: $spacing-03;
+}
+
+p,
+li {
+  @include type.type-style("body-02");
+  font-family: inherit;
+}
+
+cds-link {
+  display: inline-flex;
+}
+
+main {
+  padding-block-start: $spacing-09;
+}
+
+.language {
+  @include type.type-style("body-compact-01");
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  padding-inline: $spacing-05;
+  color: var(--cds-text-secondary);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--cds-background-hover);
+    color: var(--cds-text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cds-focus);
+    outline-offset: -2px;
+  }
+}
+
+.eyebrow {
+  @include type.type-style("label-02");
+  font-family: inherit;
+  color: var(--cds-text-secondary);
+  margin-block-end: $spacing-04;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03 $spacing-06;
+}
+
+// Hero
+
+.hero {
+  padding-block: $spacing-10;
+  border-block-end: 1px solid var(--cds-border-subtle);
+
+  .cds--css-grid {
+    align-items: end;
+    row-gap: $spacing-08;
+  }
+}
+
+.lead {
+  @include type.type-style("fluid-paragraph-01", $fluid: true);
+  font-family: inherit;
+  color: var(--cds-text-secondary);
+  max-inline-size: 40rem;
+  margin-block-end: $spacing-08;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-05;
+}
+
+.facts {
+  dt {
+    @include type.type-style("label-02");
+    font-family: inherit;
+    color: var(--cds-text-secondary);
+    border-block-start: 1px solid var(--cds-border-subtle);
+    padding-block-start: $spacing-04;
+  }
+
+  dd {
+    @include type.type-style("body-02");
+    font-family: inherit;
+    padding-block: $spacing-02 $spacing-05;
+  }
+
+  dd:last-child {
+    padding-block-end: 0;
+  }
+}
+
+// Sections
+
+.section {
+  padding-block: $spacing-10 $spacing-11;
+}
+
+.section--layer {
+  background: var(--cds-layer);
+
+  cds-tile {
+    background: var(--cds-background);
+  }
+
+  .cds--css-grid {
+    row-gap: $spacing-05;
+  }
+
+  h2 {
+    margin-block-end: $spacing-05;
+  }
+}
+
+.study {
+  row-gap: $spacing-07;
+
+  & + & {
+    margin-block-start: $spacing-11;
+  }
+
+  p,
+  li {
+    max-inline-size: 38rem;
+  }
+}
+
+.subtitle,
+.scope,
+.role {
+  color: var(--cds-text-secondary);
+}
+
+.subtitle {
+  margin-block-end: $spacing-06;
+}
+
+.study .links {
+  margin-block-start: $spacing-06;
+}
+
+.findings {
+  list-style: disc;
+  padding-inline-start: $spacing-05;
+  margin-block: $spacing-05;
+
+  li {
+    margin-block-end: $spacing-03;
+  }
+}
+
+.scope {
+  @include type.type-style("body-01");
+  font-family: inherit;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: $spacing-05;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-06;
+
+  .role {
+    @include type.type-style("body-01");
+    font-family: inherit;
+    margin-block-end: $spacing-05;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-02;
+    margin-block: $spacing-05;
+  }
+
+  .links {
+    margin-block-start: auto;
+  }
+}
+
+// Figures
+
+.figure {
+  border: 1px solid var(--cds-border-subtle);
+  padding: $spacing-06;
+
+  h4 {
+    @include type.type-style("heading-02");
+    font-family: inherit;
+  }
+
+  figcaption p,
+  .note,
+  .legend li,
+  summary,
+  table {
+    @include type.type-style("body-compact-01");
+    font-family: inherit;
+    color: var(--cds-text-secondary);
+  }
+
+  svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    font-family: var(--page-font);
+  }
+
+  text {
+    font-size: 14px;
+    fill: var(--cds-text-secondary);
+  }
+
+  .note {
+    margin-block-start: $spacing-04;
+  }
+
+  summary {
+    color: var(--cds-link-primary);
+    cursor: pointer;
+    inline-size: fit-content;
+  }
+
+  details {
+    margin-block-start: $spacing-05;
+  }
+
+  table {
+    inline-size: 100%;
+    margin-block-start: $spacing-03;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: $spacing-02 0;
+    text-align: end;
+    border-block-end: 1px solid var(--cds-border-subtle);
+  }
+
+  th:first-child {
+    text-align: start;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-02 $spacing-06;
+  margin-block: $spacing-05 $spacing-03;
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.key {
+  display: inline-block;
+  flex: none;
+  inline-size: 16px;
+  block-size: 2px;
+  margin-inline-end: $spacing-03;
+  vertical-align: middle;
+}
+
+.key--explanation {
+  background: var(--series-explanation);
+}
+
+.key--accuracy {
+  background: var(--series-accuracy);
+}
+
+.plot {
+  position: relative;
+  touch-action: pan-y;
+
+  &:focus-visible {
+    outline: 2px solid var(--cds-focus);
+    outline-offset: 2px;
+  }
+
+  .grid {
+    stroke: var(--cds-border-subtle);
+  }
+
+  .grid--zero {
+    stroke: var(--cds-border-strong);
+  }
+
+  .crosshair {
+    stroke: var(--cds-text-secondary);
+  }
+
+  .line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .line--explanation {
+    stroke: var(--series-explanation);
+  }
+
+  .line--accuracy {
+    stroke: var(--series-accuracy);
+  }
+
+  .dot {
+    stroke: var(--cds-background);
+    stroke-width: 2;
+    paint-order: stroke;
+  }
+
+  .dot--explanation {
+    fill: var(--series-explanation);
+  }
+
+  .dot--accuracy {
+    fill: var(--series-accuracy);
+  }
+
+  .callout {
+    fill: var(--cds-text-primary);
+    font-weight: 600;
+  }
+}
+
+.tooltip {
+  @include type.type-style("body-compact-01");
+  font-family: inherit;
+  position: absolute;
+  inset-block-start: 0;
+  padding: $spacing-03 $spacing-04;
+  background: var(--cds-background);
+  border: 1px solid var(--cds-border-subtle);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  color: var(--cds-text-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+
+  strong {
+    color: var(--cds-text-primary);
+    font-weight: 600;
+    margin-inline-end: $spacing-03;
+  }
+}
+
+.loop {
+  margin-block-start: $spacing-05;
+
+  .box {
+    fill: var(--cds-layer);
+  }
+
+  .box--accent {
+    fill: var(--cds-interactive);
+  }
+
+  .box--dark {
+    fill: var(--cds-background-inverse);
+  }
+
+  .box-label {
+    fill: var(--cds-text-primary);
+    font-size: 16px;
+  }
+
+  text.box--accent,
+  text.box--dark {
+    fill: var(--cds-text-on-color);
+  }
+
+  .flow {
+    fill: none;
+    stroke: var(--cds-text-secondary);
+    stroke-width: 1.5;
+    marker-end: url(#arrow);
+  }
+
+  marker path {
+    fill: var(--cds-text-secondary);
+  }
+}
+
+// Footer
+
+.footer {
+  padding-block: $spacing-09;
+  background: var(--cds-background-inverse);
+  color: var(--cds-text-inverse);
+
+  h2 {
+    margin-block-end: $spacing-05;
+  }
+
+  p {
+    margin-block-end: $spacing-06;
+  }
+
+  cds-link {
+    --cds-link-primary: var(--cds-link-inverse);
+    --cds-link-primary-hover: var(--cds-link-inverse-hover, var(--cds-link-inverse));
+  }
+
+  .credit {
+    @include type.type-style("body-01");
+    font-family: inherit;
+    color: var(--cds-border-subtle);
+    margin-block-end: 0;
+
+    a {
+      color: inherit;
+    }
+  }
+}
+
+@include breakpoint-down(md) {
+  // Carbon's small grid has no outer margin; text shouldn't touch the edge.
+  .cds--css-grid {
+    padding-inline: $spacing-05;
+  }
+
+  .hero {
+    padding-block: $spacing-08;
+  }
+
+  .figure {
+    padding: $spacing-05;
+
+    // The drawing shrinks with the screen; its text shouldn't.
+    text,
+    .box-label {
+      font-size: 19px;
+    }
+
+    .loop text {
+      font-size: 17px;
+    }
+  }
+}
